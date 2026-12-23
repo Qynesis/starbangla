@@ -11,11 +11,12 @@
   gap: 4px;
   padding: 0 10px 0 16px;
   border-radius: 24px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(22px) saturate(1.7);
-  backdrop-filter: blur(22px) saturate(1.7);
+  /* Always a white bar, so light-dark() inside it picks the light colours. */
+  color-scheme: light;
+  background: #fff;
+  color: var(--deep);
   box-shadow:
-    inset 0 0 0 1px light-dark(#fff, #ffffff1f),
+    0 0 0 1px #0a4a3114,
     0 12px 34px -14px #04301f70;
   transition: height 0.4s var(--ease);
 }
@@ -32,11 +33,11 @@
   height: 52px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) :is(#nav, #menu) {
+  :root:not([data-theme='light']) #menu {
     --logo-tail: #25c56c;
   }
 }
-:root[data-theme='dark'] :is(#nav, #menu) {
+:root[data-theme='dark'] #menu {
   --logo-tail: #25c56c;
 }
 #nav-links {
@@ -64,6 +65,14 @@
   margin-top: -3px;
   transition: rotate 0.25s;
 }
+#nav-links > li > a {
+  transition: color 0.2s;
+}
+#nav-links > li > a:hover,
+#nav-links > li.open > a,
+#nav-links > li > a[aria-current='page'] {
+  color: var(--deeper);
+}
 #nav-links li.open .chevron {
   rotate: 180deg;
 }
@@ -73,7 +82,7 @@
   bottom: 2px;
   height: 2px;
   border-radius: 2px;
-  background: currentColor;
+  background: var(--orange);
   transition:
     transform 0.45s var(--spring),
     width 0.45s var(--spring);
@@ -108,7 +117,7 @@
   gap: 8px;
   padding: 10px;
   border-radius: 24px;
-  background: light-dark(#fff, #0a2b1e);
+  background: #fff;
   box-shadow:
     0 0 0 1px var(--line),
     0 30px 60px -24px #04301f90;
@@ -134,12 +143,13 @@ li.open > .dropdown {
   min-height: 96px;
   padding: 16px 20px;
   border-radius: 16px;
-  background: var(--panel);
+  background: #f4f8f1;
+  color: var(--deep);
   transition: background 0.2s;
 }
 .detail-tile:hover,
 .detail-tile:focus-visible {
-  background: light-dark(#e2ecdc, #12392a);
+  background: #e8f1e2;
 }
 .detail-art {
   flex: none;
@@ -149,7 +159,8 @@ li.open > .dropdown {
   height: 52px;
   border-radius: 12px;
   overflow: hidden;
-  background: light-dark(#fff, #ffffff14);
+  background: #fff;
+  box-shadow: 0 0 0 1px #0a4a3110;
 }
 .detail-art img {
   width: 100%;
