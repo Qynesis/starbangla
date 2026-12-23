@@ -1,0 +1,69 @@
+.star-rise {
+  transform-origin: 40% 50%;
+  animation: star-rise 1.5s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes star-rise {
+  from {
+    transform: translateY(420px) rotate(-14deg);
+  }
+}
+.tail-wipe {
+  clip-path: inset(0 0 0 0);
+  animation: tail-in 1.3s 1.1s var(--ease) backwards;
+}
+@keyframes tail-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+.wave-line {
+  animation: wave 14s linear infinite;
+}
+.wave-line.reverse {
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+@keyframes wave {
+  to {
+    transform: translateX(-240px);
+  }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.shown {
+  opacity: 1;
+  animation: reveal-in 0.95s var(--delay, 0s) var(--spring) backwards;
+}
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from-y, 70px)) rotate(var(--from-rotate, 0deg))
+      scale(var(--from-scale, 0.94));
+  }
+}
+.word {
+  display: inline-block;
+  clip-path: inset(-0.12em -0.12em 0);
+  vertical-align: bottom;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.word span {
+  display: inline-block;
+}
+.split .word span {
+  transform: translateY(115%) rotate(6deg);
+}
+.split.shown .word span {
+  transform: none;
+  transition: transform 0.9s var(--delay, 0s) var(--spring);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+  }
+  .split .word span {
+    transform: none;
+  }
+}

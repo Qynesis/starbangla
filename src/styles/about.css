@@ -1,0 +1,40 @@
+#about-hero {
+  background: var(--orange);
+  color: #08261a;
+  min-height: min(92vh, 860px);
+  padding-top: clamp(130px, 17vh, 180px);
+  position: relative;
+  overflow: hidden;
+}
+#about-hero svg {
+  display: block;
+  width: min(1320px, 150%);
+  margin: 20px auto -90px;
+  fill: #fff3d6;
+}
+#about-hero .about-tail {
+  fill: var(--deep);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 20px 48px;
+}
+.about-grid .statement {
+  font-size: clamp(24px, 2.7vw, 38px);
+  line-height: 1.25;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+.about-grid ul {
+  margin-top: 28px;
+}
+.about-grid li {
+  padding: 14px 0 10px;
+  border-top: 1px solid currentColor;
+}
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

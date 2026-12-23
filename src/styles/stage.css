@@ -1,0 +1,224 @@
+#stage[hidden] {
+  display: none !important;
+}
+#stage {
+  --stage-bg: #d9f27a;
+  --stage-ink: #08261a;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  max-height: 900px;
+  overflow: hidden;
+  background: var(--stage-bg);
+  color: var(--stage-ink);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+#stage .backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+#stage .stage-star {
+  position: absolute;
+  z-index: -2;
+  right: -13%;
+  top: 2%;
+  height: 98%;
+  aspect-ratio: 1445/795;
+  fill: var(--stage-ink);
+  opacity: 0.07;
+  transition: transform 1.2s var(--ease);
+}
+#stage .wrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  gap: 24px;
+  min-height: 0;
+  padding-top: 106px;
+}
+#stage .stage-text {
+  align-self: center;
+}
+#stage h1 {
+  font-size: clamp(42px, 5.2vw, 78px);
+}
+#stage-info {
+  margin-top: clamp(20px, 3.4vh, 36px);
+}
+#stage-info h2 {
+  font-size: clamp(23px, 2vw, 30px);
+  letter-spacing: -0.01em;
+}
+#stage-info p {
+  max-width: 44ch;
+  margin: 8px 0 14px;
+  min-height: 3.1em;
+}
+#stage-info .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.btn.solid {
+  background: var(--stage-ink);
+  color: var(--stage-bg);
+}
+.btn.outline {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+#stage-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  perspective: 1100px;
+}
+#stage-photo::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: 3%;
+  left: 17%;
+  right: 17%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #0000006e, #0000);
+}
+#stage-photo img {
+  grid-area: 1/1;
+  max-width: 94%;
+  max-height: min(62vh, 600px);
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+}
+#stage-picker {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  margin: 14px auto 20px;
+  padding: 9px;
+  border-radius: 26px;
+  background: #ffffff4d;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#stage-picker button {
+  position: relative;
+  flex: none;
+  width: 74px;
+  height: 68px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+#stage-picker img {
+  width: 54px;
+  height: 52px;
+  object-fit: contain;
+  transition: transform 0.35s var(--spring);
+}
+#stage-picker button:hover img {
+  transform: scale(1.18) translateY(-2px);
+}
+#stage-picker button[aria-pressed='true'] {
+  background: #ffffffc9;
+}
+#stage-picker i {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 3px;
+  border-radius: 2px;
+  background: #08261a;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+#stage-picker #stage-play {
+  width: 46px;
+  color: var(--stage-ink);
+}
+@media (max-width: 900px) {
+  #stage {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+  }
+  #stage .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 92px;
+    gap: 6px;
+  }
+  #stage-photo {
+    order: -1;
+    height: 37vh;
+    min-height: 270px;
+  }
+  #stage-photo img {
+    max-height: 37vh;
+  }
+  #stage h1 {
+    font-size: clamp(36px, 9.4vw, 58px);
+  }
+  #stage-info {
+    margin-top: 14px;
+  }
+  #stage-info p {
+    min-height: 0;
+  }
+  #stage-picker {
+    justify-content: flex-start;
+    margin-bottom: 92px;
+  }
+  #stage-picker button {
+    width: 62px;
+    height: 60px;
+  }
+  #stage .stage-star {
+    right: -70%;
+    top: -2%;
+    height: 60%;
+  }
+}
+@media (max-width: 560px) {
+  #stage-photo {
+    height: 29vh;
+    min-height: 220px;
+  }
+  #stage-photo img {
+    max-height: 29vh;
+  }
+  #stage h1 {
+    font-size: 34px;
+  }
+  #stage-info p {
+    display: none;
+  }
+  #stage-info h2 {
+    margin-bottom: 8px;
+  }
+  #stage-info .row {
+    margin-top: 12px;
+  }
+  #stage-picker {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  #stage-picker {
+    margin-bottom: 24px;
+  }
+}

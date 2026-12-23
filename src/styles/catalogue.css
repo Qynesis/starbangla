@@ -1,0 +1,115 @@
+.page-head {
+  background: var(--page-bg, var(--deep));
+  color: var(--page-ink, #fff);
+  padding: clamp(130px, 18vh, 190px) 0 clamp(44px, 5vw, 72px);
+  position: relative;
+  overflow: hidden;
+}
+.page-head .wrap {
+  position: relative;
+}
+.page-head .lead {
+  margin-top: 18px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px 18px 0;
+  border-radius: 22px;
+  background: var(--panel);
+  font-weight: 550;
+}
+.chips a[aria-current] {
+  background: light-dark(#053b28, #1a7350);
+  color: #fff;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 30px;
+}
+.tools input {
+  flex: 1 1 220px;
+  max-width: 360px;
+  border-radius: 26px;
+}
+.tools select {
+  width: auto;
+  border-radius: 26px;
+}
+input:not([type='range']),
+select,
+textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 4px 18px 0;
+  border-radius: 16px;
+  border: 1.5px solid light-dark(#83998a, #4d7863);
+  background: var(--bg);
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 38px 18px;
+}
+.product-card {
+  position: relative;
+}
+.product-card .tile {
+  display: grid;
+  place-items: center;
+  height: 330px;
+  border-radius: 32px;
+  position: relative;
+}
+.product-card img {
+  height: 270px;
+  width: 82%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 14px #0003);
+  transition: transform 0.55s var(--spring);
+}
+.product-card:hover img {
+  transform: translateY(-14px) scale(1.08) rotate(-2deg);
+}
+.product-card h3 {
+  margin: 16px 0 3px;
+  font-size: 21px;
+}
+.product-card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.empty {
+  background: var(--panel);
+  border-radius: 34px;
+  padding: clamp(30px, 5vw, 64px);
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+@media (max-width: 560px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+  .product-card .tile {
+    height: 200px;
+    border-radius: 24px;
+  }
+  .product-card img {
+    height: 160px;
+  }
+  .product-card h3 {
+    font-size: 18px;
+  }
+}

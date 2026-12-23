@@ -1,0 +1,99 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 40px;
+  margin-bottom: clamp(28px, 3.5vw, 48px);
+}
+.section-head .lead {
+  max-width: 44ch;
+}
+.text-link {
+  color: var(--link);
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.statement {
+  font-size: clamp(24px, 2.7vw, 38px);
+  line-height: 1.25;
+  font-weight: 550;
+  text-wrap: pretty;
+}
+.arrow-buttons {
+  display: flex;
+  gap: 8px;
+}
+.arrow-buttons button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+}
+.arrow-buttons button:hover {
+  background: var(--orange);
+  color: #08261a;
+}
+.sisters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sisters a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 420px;
+  padding: 180px clamp(24px, 3vw, 46px) clamp(26px, 3vw, 46px);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sisters svg {
+  position: absolute;
+  z-index: -1;
+  top: 34px;
+  left: clamp(24px, 3vw, 46px);
+  width: 120px;
+  height: 120px;
+  transition: transform 0.6s var(--spring);
+}
+.sisters a:hover svg {
+  transform: scale(1.16) rotate(-5deg);
+}
+.sisters h3 {
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+.sisters p {
+  margin: 10px 0 14px;
+  max-width: 34ch;
+}
+.sisters u {
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+@media (max-width: 900px) {
+  .sisters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sisters a {
+    min-height: 330px;
+  }
+}

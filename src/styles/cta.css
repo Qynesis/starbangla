@@ -1,0 +1,30 @@
+.cta {
+  background: var(--orange);
+  color: #08261a;
+  overflow: hidden;
+  position: relative;
+}
+.cta .wrap {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+  padding-block: clamp(80px, 10vw, 150px);
+}
+.cta svg {
+  position: absolute;
+  right: -6%;
+  top: -12%;
+  height: 130%;
+  width: auto;
+  aspect-ratio: 1445/795;
+  fill: #ffb845;
+}
+.cta h2 {
+  max-width: 13ch;
+}
+@media (max-width: 900px) {
+  .cta svg {
+    right: -60%;
+  }
+}
