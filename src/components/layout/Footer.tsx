@@ -1,6 +1,9 @@
+import { lazy, Suspense, useCallback, useRef, useState } from 'react'
+import type { PointerEvent } from 'react'
 import { Link } from 'react-router'
 import { navItems } from '../../data/navigation'
 import { site } from '../../data/site'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { emailLink, phoneLink } from '../../lib/contact'
 import { paths } from '../../lib/paths'
 import type { PageId } from '../../types'
@@ -29,6 +32,62 @@ const columns: readonly { title: string; links: readonly FooterLink[] }[] = [
   { title: 'Company', links: pagesById('career', 'our-company', 'about-us', 'contact-us') },
   { title: 'More', links: pagesById('searching-return', 'gallery', 'investor') },
 ]
+
+/** The Bangla closing line, drawn as raised 3D letters that lean towards the pointer. */
+function ClosingLine() {
+  const line = useRef<HTMLParagraphElement>(null)
+  const reduced = useReducedMotion()
+
+  const lean = (event: PointerEvent<HTMLDivElement>) => {
+    const element = line.current
+    if (!element || reduced || event.pointerType !== 'mouse') return
+    const box = event.currentTarget.getBoundingClientRect()
+    const x = (event.clientX - box.left) / box.width - 0.5
+    const y = (event.clientY - box.top) / box.height - 0.5
+    element.style.setProperty('--ry', `${(x * 16).toFixed(2)}deg`)
+    element.style.setProperty('--rx', `${(14 - y * 10).toFixed(2)}deg`)
+  }
+
+  const reset = () => {
+    line.current?.style.removeProperty('--ry')
+    line.current?.style.removeProperty('--rx')
+  }
+
+  return (
+    <div className="closing-stage" onPointerMove={lean} onPointerLeave={reset}>
+      <p ref={line} className="closing-line" lang="bn" aria-label="From Bangladesh to the world">
+        বাংলাদেশ থেকে বিশ্বে
+      </p>
+    </div>
+  )
+}
+
+const ClosingLine3D = lazy(() => import('./ClosingLine3D'))
+
+const canUseWebGL = (() => {
+  try {
+    return document.createElement('canvas').getContext('webgl2') !== null
+  } catch {
+    return false
+  }
+})()
+
+/** The 3D line when the browser can draw it, and the flat CSS line while it loads or if it can't. */
+function ClosingSign() {
+  const [failed, setFailed] = useState(!canUseWebGL)
+  const fail = useCallback(() => setFailed(true), [])
+  if (failed) return <ClosingLine />
+  return (
+    <>
+      <p className="closing-label" lang="bn">
+        বাংলাদেশ থেকে বিশ্বে
+      </p>
+      <Suspense fallback={<div className="closing-3d" aria-hidden="true" />}>
+        <ClosingLine3D onFail={fail} />
+      </Suspense>
+    </>
+  )
+}
 
 export function Footer({ onHome }: { onHome: boolean }) {
   return (
@@ -66,9 +125,7 @@ export function Footer({ onHome }: { onHome: boolean }) {
           </div>
         ))}
       </div>
-      <p className="closing-line" lang="bn" aria-label="From Bangladesh to the world">
-        বাংলাদেশ থেকে বিশ্বে
-      </p>
+      <ClosingSign />
       <div className="footer-bar">
         <div className="wrap">
           <span>

@@ -76,14 +76,16 @@ export function ServicesSection() {
 
   useScrollFrame(() => {
     const cards = [...(list.current?.querySelectorAll<HTMLElement>('article') ?? [])]
+    // Read every size first, then write, so the browser lays the page out once per frame.
     const tops = cards.map((card) => card.getBoundingClientRect().top)
+    const heights = cards.map((card) => card.offsetHeight)
     const viewHeight = window.innerHeight
     if (tops.length === 0 || tops[0] >= viewHeight) return
 
     cards.forEach((card, index) => {
       const nextTop = tops[index + 1]
       const covered =
-        nextTop === undefined ? 0 : clamp(1 - (nextTop - tops[index]) / card.offsetHeight)
+        nextTop === undefined ? 0 : clamp(1 - (nextTop - tops[index]) / heights[index])
       card.style.transform = covered > 0 ? `scale(${1 - covered * 0.06})` : ''
       const photo = card.querySelector('img')
       if (photo) {

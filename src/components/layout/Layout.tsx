@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router'
 import type { Location } from 'react-router'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { isSameView, pageOf, paths } from '../../lib/paths'
+import { scrollPageTo, startSmoothScroll } from '../../lib/smoothScroll'
 import { ErrorBoundary } from '../ErrorBoundary'
 import { StatusPage } from '../StatusPage'
 import { Dock } from './Dock'
@@ -17,7 +18,7 @@ import type { PageWipeHandle } from './PageWipe'
 const scrollToTarget = (hash: string, behavior: ScrollBehavior) => {
   const section = hash ? document.getElementById(hash.slice(1)) : null
   const top = section ? section.getBoundingClientRect().top + window.scrollY : 0
-  window.scrollTo({ top, behavior })
+  scrollPageTo(top, behavior)
 }
 
 interface LayoutProps {
@@ -34,6 +35,8 @@ export function Layout({ children }: LayoutProps) {
   const wipe = useRef<PageWipeHandle>(null)
   const landed = useRef<Location>(undefined)
   const activePage = pageOf(shown.pathname)
+
+  useEffect(() => (reduced ? undefined : startSmoothScroll()), [reduced])
 
   // 1. The address changed: swap the page now, or halfway through the wipe.
   const showLocation = useEffectEvent((next: Location) => {
